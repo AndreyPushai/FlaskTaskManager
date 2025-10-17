@@ -11,7 +11,7 @@ db = SQLAlchemy(app)
 class ToDo(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     content = db.Column(db.String(200), nullable=False)
-    date_created = db.Column(db.DateTime, default=datetime.utcnow)
+    date_created = db.Column(db.DateTime, default=datetime.now)
 
 
     def __repr__(self):
@@ -66,6 +66,14 @@ def update(id):
 
     else:
         return render_template("update.html", task=task)
+
+
+@app.cli.command("init-db")
+def init_db():
+    """Initialize the database."""
+    with app.app_context():
+        db.create_all()
+        print("✅ Database initialized.")
 
 
 if __name__ == "__main__":
