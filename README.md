@@ -4,8 +4,7 @@
 
 1) Install requirements
 2) Init DB if there is no one:
-    from app import db
-    db.create_all()
+    run "flask init-db" command
 3) Start the app:
     python app.py
 
@@ -15,6 +14,11 @@
 
 - Make updating task in one table not in other page
 - Make create/update check for empty value to forbid 
+
+## Version 0.3
+
+Updated app.py
+Updated readme to ease of use.
 
 ## Version 0.2
 
