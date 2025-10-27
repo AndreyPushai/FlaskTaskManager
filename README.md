@@ -8,6 +8,12 @@
 3) Start the app:
     python app.py
 
+    or 
+
+    flask run
+
+    Optionally "flask run --debug" to run in debug mode.
+
 4) Works on localhost:5000
 
 ## Roadmap
@@ -15,10 +21,18 @@
 - Make updating task in one table not in other page
 - Make create/update check for empty value to forbid 
 
+
+## Version 0.4
+
+- Remastered web representation. Added css-styles, updated html structure from tables to unordered lists.
+- Updated work with web elements, added checkbox to mark tasks as completed.
+- Fixed data representation.
+
+
 ## Version 0.3
 
 Updated app.py
-Updated readme to ease of use.
+Updated readme instructions.
 
 ## Version 0.2
 
