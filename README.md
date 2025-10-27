@@ -19,7 +19,10 @@
 ## Roadmap
 
 - Make updating task in one table not in other page
-- Make create/update check for empty value to forbid 
+- Make create/update check for empty value to forbid
+- Fix favicon
+- Add structure to have several Lists
+- Make add task form to be more representable
 
 
 ## Version 0.4
