@@ -3,12 +3,13 @@
 
 {% block head %}
 <title>Task Master</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
 {% endblock %}
 
 
 {% block body %}
 <div class="content">
-    <h1>Task Master</h1>
+    <h1><strong>Tasks</strong> Lists</h1>
     {% if tasks|length < 1 %}
     <h4>No tasks yet. Create one!</h4>
 
@@ -24,27 +25,51 @@
         <input type="submit" value="Add Task">
     </form>
 
-    <table>
-        <tr>
-            <th>Task</th>
-            <th>Added</th>
-            <th>Actions</th>
-        </tr>
+    <div class="list-wrapper">
+        <div class="task-list">
+            <h2>List Title</h2>
+            <ul>
+                {% for task in tasks %}
+                <li class="task-line">
+                    <div class="task-content">
+                        <div class="text-container">
+                            <input class="checkbox" type="checkbox">
+                            <div class="text-box">
+                                <p>{{ task.content }}</p>
+                                <form class="edit-button-container">
+                                    <button class="task-button edit-button" type="submit" style="visibility: hidden;" formaction="/update/{{ task.id }}">
 
-        {% for task in tasks %}
-        <tr>
-            <td>{{ task.content }}</td>
-            <td>{{ task.date_created.date() }}</td>
-            <td>
-                <form>
-                    <button class="styled green" type="submit" formaction="/update/{{ task.id }}">Update</button>
-                    <button class="styled red" type="submit" formaction="/delete/{{ task.id }}">Delete</button>
-                </form>
-            </td>
-        </tr>
-        {% endfor %}
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-pencil">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                            <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+                                            <path d="M13.5 6.5l4 4" />
+                                        </svg>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="task-date">
+                            {{ task.date_created.strftime("%Y-%m-%d %H:%M:%S") }}
+                        </div>
 
-    </table>
+                        <form class="delete-button-container">
+                            <button class="task-button delete-button" type="submit" formaction="/delete/{{ task.id }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-trash">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M4 7l16 0" />
+                                    <path d="M10 11l0 6" />
+                                    <path d="M14 11l0 6" />
+                                    <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                                    <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
     {% endif %}
 
 </div>
