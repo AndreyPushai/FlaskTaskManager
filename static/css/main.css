@@ -1,70 +1,145 @@
-body {
+li, ul, p {
     margin: 0;
-    font-family: sans-serif;
+    padding: 0;
+}
+
+h2 {
+    margin: 10px 0;
+}
+
+li {
+    list-style-type: none;
+}
+
+p {
+    text-align: left;
+}
+
+ul li {
+  border-bottom: 1px solid #ccc;
+}
+
+ul li:last-child {
+  border-bottom: none;
+}
+
+body {
+    font-family: "Open Sans", sans-serif;
+    background-color: #6364cb;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
 }
 
 h1, h4 { text-align: center; }
 
-table, th, td {
-    border: 1px solid gray;
-    border-collapse: collapse;
+.task-list {
+    margin: 20px;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    box-shadow: 0px 1px 4px rgba(16, 24, 40, 0.16);
+    background-color: white;
+    color: #767676;
 }
 
-th, td {
+.task-line {
+    display: flex;
+    justify-content: space-between;
+    width: 600px;
+}
+
+.task-content {
     padding: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
 }
 
-table {
-    width: 800px;
-    height: auto;
-    margin-top: 5;
-    margin-bottom: 5;
-    object-fit: cover;
+.text-container {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
 }
 
-td {
-    text-align: center;
-    padding: 5px;
+.text-box {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px dotted transparent;
 }
 
-.form {
-    margin-top: 20px;
+.edit-button {
+  stroke: transparent;
+  visibility: hidden;
 }
 
-.styled {
+.text-box:hover {
+    border: 1px dotted black;
+}
+
+.text-box:hover .edit-button {
+  stroke: #ccc;
+  visibility: visible !important;
+}
+
+.task-buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+}
+
+.task-button svg {
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+.task-button {
+    height: 24px;
+    width: 24px;
     border: 0;
-    line-height: 2.5;
-    padding: 0 20px;
-    font-size: 1rem;
-    text-align: center;
-    color: #fff;
-    text-shadow: 1px 1px 1px #000;
+    padding: 0;
     border-radius: 10px;
-    background-image: linear-gradient(to top left,
-                                      rgba(0, 0, 0, .2),
-                                      rgba(0, 0, 0, .2) 30%,
-                                      rgba(0, 0, 0, 0));
-    box-shadow: inset 2px 2px 3px rgba(255, 255, 255, .6),
-                inset -2px -2px 3px rgba(0, 0, 0, .6);
+    stroke: #ccc;
+    cursor: pointer;
+    transition: 0.3s ease;
+    background-color: transparent;
 }
 
-.red {
-    background-color: rgba(220, 0, 0, 1);
+.edit-button-container, .delete-button-container {
+    display: flex;
+    align-self: center;
 }
 
-.red:hover {
-    background-color: rgba(255, 0, 0, 1);
+
+.delete-button:hover {
+    stroke: red;
 }
 
-.green {
-    background-color: rgba(0, 150, 100, 1);
+.list-wrapper {
+   overflow: hidden;
+   padding: 10px;
 }
 
-.green:hover {
-    background-color: rgba(0, 200, 150, 1);
+.checkbox {
+    margin: 0 10px;
 }
 
-.styled:active {
-    box-shadow: inset -2px -2px 3px rgba(255, 255, 255, .6),
-                inset 2px 2px 3px rgba(0, 0, 0, .6);
+.checkbox:checked + .text-box p {
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
 }
