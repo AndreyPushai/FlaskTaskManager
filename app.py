@@ -65,7 +65,7 @@ def update(id):
             return "Error occured while updating task"
 
     else:
-        return render_template("update.html", task=task)
+        return render_template("index.html", task=task)
 
 
 @app.cli.command("init-db")
