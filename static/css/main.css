@@ -36,7 +36,15 @@ body {
     margin: 0 auto;
 }
 
+h1 {
+    font-weight: 300;
+}
 h1, h4 { text-align: center; }
+h1 strong {
+   font-weight: 700; 
+}
+
+
 
 .task-list {
     margin: 20px;
@@ -61,6 +69,7 @@ h1, h4 { text-align: center; }
     padding: 10px;
     width: 100%;
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
     align-items: center;
     gap: 5px;
@@ -94,6 +103,30 @@ h1, h4 { text-align: center; }
 .text-box:hover .edit-button {
   stroke: #ccc;
   visibility: visible !important;
+}
+
+.task-input {
+    width: 100%;
+    padding: 0;
+    border: 0px transparent;
+    resize: none;
+    overflow: hidden;
+}
+
+.task-date {
+    font-style: italic;
+    font-size: 12px;
+    align-self: flex-start;
+    padding-left: 34px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-display, .time-display {
+    display: flex;
+    align-items: center;
+    gap: 2px;
 }
 
 .task-buttons {
@@ -139,7 +172,7 @@ h1, h4 { text-align: center; }
     margin: 0 10px;
 }
 
-.checkbox:checked + .text-box p {
+.checkbox:checked + form.text-box textarea {
     text-decoration: line-through;
     text-decoration-thickness: 1.5px;
 }
